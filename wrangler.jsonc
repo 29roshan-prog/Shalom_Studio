@@ -1,0 +1,11 @@
+{
+  // Deploys the prebuilt Vite output in ./dist as a static-assets Worker.
+  // "single-page-application" makes any unknown path serve index.html so
+  // React Router deep links (e.g. /about, /projects) work on refresh.
+  "name": "shalom-studio",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
