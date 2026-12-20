@@ -12,7 +12,7 @@ export const site = {
   city: 'Bangalore',
   region: 'Karnataka',
   country: 'India',
-  url: 'https://www.example.com', // [WEBSITE URL] — also update public/sitemap.xml and public/robots.txt
+  url: 'https://shalomstudio.in',
 
   phone: '+91 91803 70969', // display format, e.g. +91 98765 43210
   phoneHref: '919180370969', // digits only with country code, e.g. 919876543210 — leave empty until real
