@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Replace with your real domain
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://shalomstudio.in/sitemap.xml
