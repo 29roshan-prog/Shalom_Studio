@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, ArrowUpRight } from 'lucide-react'
 import Page from '../components/Page.jsx'
 import Seo, { businessJsonLd } from '../components/Seo.jsx'
 import PageHero from '../components/PageHero.jsx'
@@ -13,7 +13,7 @@ export default function Contact() {
     { Icon: Phone, label: 'Call', value: site.phone, href: telLink() },
     { Icon: WhatsApp, label: 'WhatsApp', value: site.whatsapp, href: whatsappLink(), ext: true },
     { Icon: Mail, label: 'Email', value: site.email, href: mailLink() },
-    { Icon: MapPin, label: 'Studio', value: site.address },
+    { Icon: MapPin, label: 'Studio', value: site.address, href: site.mapUrl, ext: true },
     { Icon: Clock, label: 'Hours', value: site.hours },
   ]
   return (
@@ -29,7 +29,7 @@ export default function Contact() {
                 <p className="field-label">{label}</p>
                 {href ? (
                   <a href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="mt-2 flex items-center gap-3 font-serif text-xl transition-colors hover:text-gold-dark">
-                    <Icon width={18} height={18} size={18} className="text-gold" /> {value}
+                    <Icon width={18} height={18} size={18} className="shrink-0 text-gold" /> {value}
                   </a>
                 ) : (
                   <p className="mt-2 flex items-start gap-3 font-serif text-xl"><Icon width={18} height={18} size={18} className="mt-1 shrink-0 text-gold" /> {value}</p>
@@ -54,11 +54,16 @@ export default function Contact() {
 
       <section aria-label="Map" className="container-site pb-24">
         {site.mapEmbedUrl ? (
-          <iframe title="Studio location map" src={site.mapEmbedUrl} className="h-[420px] w-full grayscale" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe title="Studio location map" src={site.mapEmbedUrl} className="h-[420px] w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         ) : (
           <div className="flex h-[260px] items-center justify-center border border-dashed border-gold/60 bg-champagne/40 text-center text-sm text-stone-400">
             [Google Map of the studio location — add the embed URL in src/data/site.js]
           </div>
+        )}
+        {site.mapUrl && (
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="link-line mt-6">
+            Open in Google Maps <ArrowUpRight size={14} />
+          </a>
         )}
       </section>
     </Page>
