@@ -39,7 +39,7 @@ export default function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-charcoal" aria-label="Introduction">
+    <section ref={ref} className="relative flex min-h-[100svh] overflow-hidden bg-charcoal" aria-label="Introduction">
       <motion.div style={{ y }} className="absolute inset-0">
         <video
           ref={video}
@@ -56,11 +56,11 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-charcoal/55 via-charcoal/20 to-charcoal/75" />
       <div className="absolute inset-0 bg-gradient-to-r from-charcoal/55 via-transparent to-transparent" />
 
-      <motion.div style={{ opacity: fade }} className="container-site relative flex h-full flex-col justify-end pb-24 text-ivory sm:pb-28 lg:pb-32">
+      <motion.div style={{ opacity: fade }} className="container-site relative flex flex-col justify-end pb-24 pt-32 text-ivory sm:pb-28 lg:pb-32 lg:pt-36 short:!pb-10 short:!pt-20 tiny:!pb-6 tiny:!pt-[4.25rem] tiny:max-md:!pb-16">
         <motion.span className="eyebrow eyebrow-light" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 1, ease }}>
           Interior Design Studio · Bangalore
         </motion.span>
-        <h1 className="display mt-6 max-w-5xl max-sm:text-[2.15rem]">
+        <h1 className="display mt-6 max-w-5xl max-sm:text-[2.15rem] short:!mt-3 short:!text-[clamp(2rem,9.5vh,4.5rem)] tiny:!mt-2">
           {lines.map((line, li) => (
             <span key={li} className="block">
               {line.map((w, wi) => {
@@ -82,19 +82,19 @@ export default function Hero() {
           ))}
         </h1>
         <motion.p
-          className="mt-5 flex items-center gap-4 font-serif text-lg italic text-gold-light sm:text-2xl"
+          className="mt-5 flex items-center gap-4 font-serif text-lg italic text-gold-light sm:text-2xl short:!mt-3 short:!text-xl tiny:!mt-1 tiny:!text-base"
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1, ease }}
         >
           <span className="h-px w-10 bg-gold-light/70" aria-hidden />
           {site.motto}
         </motion.p>
         <motion.p
-          className="mt-6 max-w-xl text-[15px] leading-relaxed text-ivory/80 sm:text-lg"
+          className="mt-6 max-w-xl text-[15px] leading-relaxed text-ivory/80 sm:text-lg short:!mt-4 short:!max-w-2xl short:text-balance short:!text-base tiny:!hidden"
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35, duration: 1, ease }}
         >
           Thoughtfully designed interiors, crafted around your lifestyle. From contemporary apartments to elegant villas, we transform spaces into experiences that feel uniquely yours.
         </motion.p>
-        <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, duration: 1, ease }}>
+        <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row short:!mt-6 tiny:!mt-4 tiny:!flex-row tiny:[&>a]:!px-5 tiny:[&>a]:!py-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, duration: 1, ease }}>
           <Link to="/projects" className="btn-light">Explore Our Projects <ArrowRight size={16} /></Link>
           <Link to="/contact#enquiry" className="btn-outline-light">Book a Free Consultation</Link>
         </motion.div>
@@ -102,7 +102,7 @@ export default function Hero() {
 
       <motion.a
         href="#intro"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-ivory/70 md:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-ivory/70 md:flex short:!hidden"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}
         aria-label="Scroll to next section"
       >
