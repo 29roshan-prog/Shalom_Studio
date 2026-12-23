@@ -33,7 +33,7 @@ export default function StackedGallery({ items, eyebrow = 'Inside the Spaces', d
   }, [active, inView, n, duration])
 
   return (
-    <section id={id} ref={ref} className="relative h-[100svh] min-h-[560px] overflow-hidden bg-charcoal" aria-roledescription="carousel" aria-label="Gallery of interiors">
+    <section id={id} ref={ref} className="relative h-[100svh] min-h-[560px] short:!min-h-[300px] overflow-hidden bg-charcoal" aria-roledescription="carousel" aria-label="Gallery of interiors">
       {/* previous image stays underneath while the new one wipes in */}
       {prev !== null && (
         <div className="absolute inset-0">
@@ -59,7 +59,7 @@ export default function StackedGallery({ items, eyebrow = 'Inside the Spaces', d
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-charcoal/30" />
 
-      <div className="container-site absolute inset-x-0 bottom-0 pb-24 text-ivory md:pb-16">
+      <div className="container-site absolute inset-x-0 bottom-0 pb-24 text-ivory md:pb-16 tiny:!pb-14">
         <span className="eyebrow eyebrow-light">{eyebrow}</span>
         <div className="relative mt-5 h-[7.5rem] overflow-hidden sm:h-[8.5rem]" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -71,7 +71,7 @@ export default function StackedGallery({ items, eyebrow = 'Inside the Spaces', d
               exit={{ y: '-100%', opacity: 0 }}
               transition={{ duration: 0.9, ease }}
             >
-              <h2 className="font-serif text-4xl leading-tight sm:text-6xl">{items[active].title}</h2>
+              <h2 className="font-serif text-4xl leading-tight sm:text-6xl tiny:!text-3xl">{items[active].title}</h2>
               <p className="mt-3 max-w-lg text-sm text-ivory/75 sm:text-base">{items[active].caption}</p>
             </motion.div>
           </AnimatePresence>
@@ -79,7 +79,7 @@ export default function StackedGallery({ items, eyebrow = 'Inside the Spaces', d
       </div>
 
       {/* clickable index */}
-      <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-3 text-ivory md:flex lg:right-12">
+      <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-3 text-ivory md:flex lg:right-12 tiny:!hidden">
         {items.map((it, i) => (
           <button
             key={it.title}
