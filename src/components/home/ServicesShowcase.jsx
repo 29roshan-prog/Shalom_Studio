@@ -47,7 +47,7 @@ export default function ServicesShowcase() {
             ))}
           </ol>
           <div className="lg:col-span-6">
-            <div className="sticky top-28 aspect-[4/5] overflow-hidden">
+            <div className="sticky top-28 aspect-[4/5] overflow-hidden short:!top-20 short:!aspect-auto short:!h-[calc(100svh-7rem)] short:min-h-[360px]">
               <AnimatePresence initial={false}>
                 <motion.div key={s.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
                   <Img name={s.image} alt={`${s.title} — sample interior render`} className="h-full w-full" sizes="45vw" />
