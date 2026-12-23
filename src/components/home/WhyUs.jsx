@@ -8,7 +8,7 @@ export default function WhyUs() {
     <section className="py-24 sm:py-32 lg:py-40" aria-labelledby="why-title">
       <div className="container-site grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-28 short:lg:!top-20">
             <SectionHeading eyebrow="Why Choose Us" title={<span id="why-title">Thoughtful Design. Trusted Execution.</span>} />
             <Unveil className="mt-12">
               <Img name="v-living-kitchen" alt="Living area with TV unit, wash basin counter and open kitchen beyond (sample render)" className="aspect-[4/3]" sizes="(min-width: 1024px) 38vw, 100vw" />
