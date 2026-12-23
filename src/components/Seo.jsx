@@ -41,10 +41,12 @@ export const businessJsonLd = () => ({
   ...(isSet(site.email) ? { email: site.email } : {}),
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Bangalore',
+    addressLocality: 'Battarahalli, Bengaluru',
     addressRegion: 'Karnataka',
+    postalCode: site.postalCode,
     addressCountry: 'IN',
   },
+  hasMap: site.mapUrl,
   areaServed: { '@type': 'City', name: 'Bangalore' },
   sameAs: Object.values(site.social).filter(Boolean),
 })
