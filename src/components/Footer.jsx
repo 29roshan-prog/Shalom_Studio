@@ -65,7 +65,7 @@ export default function Footer() {
         <address className="not-italic lg:col-span-3">
           <h3 className="font-sans text-[11px] font-medium uppercase tracking-eyebrow text-gold-light">Visit & Contact</h3>
           <ul className="mt-6 space-y-4 text-sm">
-            <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-gold" /> <span>{site.address}</span></li>
+            <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-gold" /> {site.mapUrl ? <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{site.address}</a> : <span>{site.address}</span>}</li>
             <li className="flex gap-3"><Phone size={16} className="mt-0.5 shrink-0 text-gold" />
               {telLink() ? <a href={telLink()} className="hover:text-white">{site.phone}</a> : <span>{site.phone}</span>}
             </li>
