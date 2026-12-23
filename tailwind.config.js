@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
@@ -21,5 +23,12 @@ export default {
       keyframes: { blink: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } } },
     },
   },
-  plugins: [],
+  plugins: [
+    // Landscape screens with little height:
+    //   short: tablets and small laptops   tiny: phones held sideways
+    plugin(({ addVariant }) => {
+      addVariant('short', '@media (orientation: landscape) and (max-height: 780px)')
+      addVariant('tiny', '@media (orientation: landscape) and (max-height: 480px)')
+    }),
+  ],
 }
