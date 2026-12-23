@@ -30,14 +30,14 @@ export default function FloatingContact() {
 
       <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-charcoal/10 bg-ivory/95 backdrop-blur md:hidden">
         {tel ? (
-          <a href={tel} className="flex flex-col items-center gap-1 py-3 text-[10px] uppercase tracking-[0.16em]"><Phone size={17} strokeWidth={1.4} /> Call</a>
+          <a href={tel} className="flex flex-col items-center justify-center gap-1 tiny:!flex-row tiny:!gap-2 tiny:!py-2.5 py-3 text-[10px] uppercase tracking-[0.16em]"><Phone size={17} strokeWidth={1.4} /> Call</a>
         ) : (
-          <span className="flex flex-col items-center gap-1 py-3 text-[10px] uppercase tracking-[0.16em] text-stone-400" title={site.phone}><Phone size={17} strokeWidth={1.4} /> Call</span>
+          <span className="flex flex-col items-center justify-center gap-1 tiny:!flex-row tiny:!gap-2 tiny:!py-2.5 py-3 text-[10px] uppercase tracking-[0.16em] text-stone-400" title={site.phone}><Phone size={17} strokeWidth={1.4} /> Call</span>
         )}
-        <a {...waProps} className="flex flex-col items-center gap-1 border-x border-charcoal/10 py-3 text-[10px] uppercase tracking-[0.16em]">
+        <a {...waProps} className="flex flex-col items-center justify-center gap-1 tiny:!flex-row tiny:!gap-2 tiny:!py-2.5 border-x border-charcoal/10 py-3 text-[10px] uppercase tracking-[0.16em]">
           <WhatsApp width={17} height={17} /> WhatsApp
         </a>
-        <Link to="/contact#enquiry" className="flex flex-col items-center gap-1 bg-charcoal py-3 text-[10px] uppercase tracking-[0.16em] text-ivory">
+        <Link to="/contact#enquiry" className="flex flex-col items-center justify-center gap-1 tiny:!flex-row tiny:!gap-2 tiny:!py-2.5 bg-charcoal py-3 text-[10px] uppercase tracking-[0.16em] text-ivory">
           <CalendarDays size={17} strokeWidth={1.4} /> Enquire
         </Link>
       </nav>
