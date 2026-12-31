@@ -1,9 +1,9 @@
 import { useEffect, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { src } from '../lib/img.js'
+import { src, largest } from '../lib/img.js'
 
-export default function Lightbox({ images, index, onClose, onIndex, title }) {
+export default function Lightbox({ images, index, onClose, onIndex, title, captions }) {
   const open = index !== null && index !== undefined
   const go = useCallback((d) => onIndex((index + d + images.length) % images.length), [index, images.length, onIndex])
 
@@ -26,7 +26,7 @@ export default function Lightbox({ images, index, onClose, onIndex, title }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[70] flex flex-col bg-charcoal/97 text-ivory"
+          className="fixed inset-0 z-[70] flex flex-col bg-charcoal/95 text-ivory"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           role="dialog" aria-modal="true" aria-label={`${title} gallery`}
         >
@@ -40,8 +40,8 @@ export default function Lightbox({ images, index, onClose, onIndex, title }) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.img
                 key={images[index]}
-                src={src(images[index], 1600)}
-                alt={`${title} — image ${index + 1} (sample render)`}
+                src={largest(images[index])}
+                alt={captions?.[index] ?? `${title} — image ${index + 1} (sample render)`}
                 className="max-h-full max-w-full select-none object-contain"
                 initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
