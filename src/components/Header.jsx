@@ -44,15 +44,15 @@ export default function Header() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-10">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-6 min-[1400px]:gap-10">
             {navLinks.map((l) => (
               <li key={l.to}>
                 <NavLink
                   to={l.to}
                   end={l.to === '/'}
                   className={({ isActive }) =>
-                    `group relative py-2 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors xl:tracking-[0.22em] ${
+                    `group relative py-2 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors min-[1400px]:tracking-[0.22em] ${
                       light ? 'text-ivory/85 hover:text-white' : 'text-charcoal/75 hover:text-charcoal'
                     } ${isActive ? (light ? '!text-white' : '!text-charcoal') : ''}`
                   }
@@ -80,7 +80,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className={`relative z-10 -mr-2 p-2 lg:hidden ${light ? 'text-white' : 'text-charcoal'}`}
+            className={`relative z-10 -mr-2 p-2 xl:hidden ${light ? 'text-white' : 'text-charcoal'}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -98,7 +98,7 @@ export default function Header() {
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.7, ease }}
-            className="fixed inset-0 -z-0 flex flex-col overflow-y-auto overscroll-contain bg-ivory px-6 pb-10 pt-28 lg:hidden short:!pb-6 short:!pt-20 tiny:!pt-16"
+            className="fixed inset-0 -z-0 flex flex-col overflow-y-auto overscroll-contain bg-ivory px-6 pb-10 pt-28 xl:hidden short:!pb-6 short:!pt-20 tiny:!pt-16"
           >
             <nav aria-label="Mobile" className="flex-1">
               <ul className="space-y-2 tiny:grid tiny:grid-cols-2 tiny:gap-x-8 tiny:!space-y-0">
