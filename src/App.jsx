@@ -9,6 +9,8 @@ const Services = lazy(() => import('./pages/Services.jsx'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))
 const Projects = lazy(() => import('./pages/Projects.jsx'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail.jsx'))
+const Wallpapers = lazy(() => import('./pages/Wallpapers.jsx'))
+const WallpaperDetail = lazy(() => import('./pages/WallpaperDetail.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Privacy = lazy(() => import('./pages/Privacy.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
@@ -24,6 +26,8 @@ export default function App() {
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="/wallpapers" element={<Wallpapers />} />
+          <Route path="/wallpapers/:slug" element={<WallpaperDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
